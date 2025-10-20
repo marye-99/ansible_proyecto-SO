@@ -1,0 +1,10 @@
+- name: Laboratorios SO - Configuración integral
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - { role: processes_services, tags: ["procesos","servicios"] }
+    - { role: users_policies,     tags: ["usuarios","seguridad"] }
+    - { role: automation,         tags: ["automatizacion","cron","systemd"] }
+    - { role: storage_fs,         tags: ["almacenamiento","fs"] }
